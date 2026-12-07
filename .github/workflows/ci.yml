@@ -51,3 +51,11 @@ jobs:
           curl -f --retry 15 --retry-all-errors --retry-delay 3 http://localhost:8080/actuator/health
           docker stop securenotes-test
           docker rm securenotes-test
+
+      - name: Scan image with Trivy
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # v0.35.0
+        with:
+          image-ref: ${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }}
+          format: table
+          severity: HIGH,CRITICAL
+          exit-code: '1'
