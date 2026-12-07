@@ -7,7 +7,7 @@ COPY src ./src
 RUN mvn -B -DskipTests package
 
 # ---------- Étape 2 : image finale ----------
-FROM eclipse-temurin:21-jre-alpine
+FROM eclipse-temurin:25-jre-alpine
 RUN apk upgrade --no-cache \
     && addgroup -S app \
     && adduser -S app -G app
