@@ -54,6 +54,8 @@ jobs:
             -Dsonar.java.binaries=target/classes
             -Dsonar.qualitygate.wait=true
             -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
+            -Dsonar.sources=src/main,pom.xml,Dockerfile,.github
+            -Dsonar.tests=src/test
 
       - name: Build Docker image
         run: docker build -t $IMAGE_NAME:$IMAGE_TAG .
