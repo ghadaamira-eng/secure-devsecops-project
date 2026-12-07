@@ -12,6 +12,9 @@ jobs:
   build-test:
     name: Secrets scan, build and tests
     runs-on: ubuntu-latest
+    env:
+      IMAGE_NAME: securenotes
+      IMAGE_TAG: ${{ github.sha }}
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -28,7 +31,7 @@ jobs:
         with:
           dockerfile: Dockerfile
           failure-threshold: warning
-          
+
       - name: Set up JDK 21
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
@@ -38,3 +41,13 @@ jobs:
 
       - name: Build and run tests
         run: mvn -B verify
+
+      - name: Build Docker image
+        run: docker build -t $IMAGE_NAME:$IMAGE_TAG .
+
+      - name: Test Docker image
+        run: |
+          docker run -d --name securenotes-test -p 8080:8080 $IMAGE_NAME:$IMAGE_TAG
+          curl -f --retry 15 --retry-all-errors --retry-delay 3 http://localhost:8080/actuator/health
+          docker stop securenotes-test
+          docker rm securenotes-test
