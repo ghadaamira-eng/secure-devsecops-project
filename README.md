@@ -87,3 +87,4 @@ docker compose up -d
 Dans Grafana, la source de données Prometheus utilise l'adresse `http://prometheus:9090` (le nom du conteneur, et non `localhost`). Le tableau de bord « securenotes monitoring » regroupe les statistiques de base (uptime, mémoire, CPU, charge), le trafic HTTP, les zones mémoire de la JVM, les threads, le ramasse-miettes et les événements de log.
 
 Pour tout arrêter : `docker compose down`.
+'nLast verification on 08/12/2026
