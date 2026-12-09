@@ -88,3 +88,4 @@ Dans Grafana, la source de données Prometheus utilise l'adresse `http://prometh
 
 Pour tout arrêter : `docker compose down`.
 'nLast verification on 08/12/2026
+'nLast verification on 90-12-2026 08:44
